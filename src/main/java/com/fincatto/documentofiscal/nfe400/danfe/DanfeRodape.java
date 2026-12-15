@@ -50,7 +50,20 @@ final class DanfeRodape {
         final List<String> complementares = canvas.quebrar(adicionais == null ? null : adicionais.getInformacoesComplementaresInteresseContribuinte(), larguraComplementares - 4, TAMANHO_FONTE);
         final List<String> fisco = canvas.quebrar(adicionais == null ? null : adicionais.getInformacoesAdicionaisInteresseFisco(), larguraFisco - 4, TAMANHO_FONTE);
 
-        canvas.garantir(canvas.leiaute().espacoEntreBlocos + DanfeCanvas.ALTURA_TITULO + ALTURA_MINIMA);
+        final float necessaria = Math.max(complementares.size(), fisco.size()) * canvas.alturaLinha(TAMANHO_FONTE) + ALTURA_ROTULO;
+        final float alturaDesejada = Math.max(ALTURA_MINIMA, necessaria);
+        final float cabecalhoBloco = canvas.leiaute().espacoEntreBlocos + DanfeCanvas.ALTURA_TITULO;
+
+        canvas.garantir(cabecalhoBloco + ALTURA_MINIMA);
+
+        // Altura padrao (ou maior se o texto exigir); se nao couber, usa o restante da pagina.
+        final float altura = Math.min(canvas.restante() - cabecalhoBloco, alturaDesejada);
+        // Empurra o bloco para o rodape: o espaco em branco fica entre os itens e os dados adicionais.
+        final float sobraAcima = canvas.restante() - cabecalhoBloco - altura;
+        if (sobraAcima > 0f) {
+            canvas.avancar(sobraAcima);
+        }
+
         canvas.avancar(canvas.leiaute().espacoEntreBlocos);
         canvas.titulo(0, larguraDados, "DADOS ADICIONAIS", ESQUERDA);
         if (qrCode != null) {
@@ -58,9 +71,6 @@ final class DanfeRodape {
         }
         canvas.avancar(DanfeCanvas.ALTURA_TITULO);
 
-        // Preenche o restante da pagina: no leiaute oficial o quadro fica ancorado no rodape,
-        // sem faixa em branco abaixo quando o texto e curto.
-        final float altura = canvas.restante();
         final int capacidade = capacidade(canvas, altura);
         quadroDeTexto(canvas, 0, larguraComplementares, altura, "INFORMA\u00c7\u00d5ES COMPLEMENTARES", complementares, capacidade);
         quadroDeTexto(canvas, larguraComplementares, larguraFisco, altura, "RESERVADO AO FISCO", fisco, capacidade);

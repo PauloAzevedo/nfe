@@ -208,6 +208,6 @@ class NFGeraDanfeCompletoTest {
             obtidas.append(rotulo).append('=').append(posicoes.get(rotulo)).append(';');
         }
         Assertions.assertEquals("CHAVE DE ACESSO=322,107;NATUREZA DA OPERAÇÃO=25,148;DESTINATÁRIO / REMETENTE=25,218;TOTAL DO ICMS / IPI=25,333;"
-                + "DADOS DOS PRODUTOS / SERVIÇOS=25,461;001 - Produto Exemplo=24,484;DADOS ADICIONAIS=25,515;", obtidas.toString());
+                + "DADOS DOS PRODUTOS / SERVIÇOS=25,461;001 - Produto Exemplo=24,484;DADOS ADICIONAIS=25,756;", obtidas.toString());
     }
 }
