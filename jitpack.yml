@@ -1,4 +1,7 @@
 # A biblioteca continua gerada para Java 11 (release no pom).
-# O JitPack precisa do JDK 21 para compilar os testes: o JUnit 6 e bytecode 17.
+# JDK 21: o JUnit 6 e bytecode 17.
+# Maven 3.9.12: o surefire 3.7.0 exige Maven 3.9 ou superior, e o JitPack traz um mais antigo.
 jdk:
   - openjdk21
+install:
+  - curl -fsSL -o /tmp/maven.tar.gz https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.tar.gz && tar -xzf /tmp/maven.tar.gz -C /tmp && /tmp/apache-maven-3.9.12/bin/mvn -B install -DskipTests
