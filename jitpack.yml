@@ -1,0 +1,4 @@
+# A biblioteca continua gerada para Java 11 (release no pom).
+# O JitPack precisa do JDK 21 para compilar os testes: o JUnit 6 e bytecode 17.
+jdk:
+  - openjdk21
