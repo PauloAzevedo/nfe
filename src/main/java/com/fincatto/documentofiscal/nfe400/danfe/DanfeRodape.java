@@ -58,8 +58,9 @@ final class DanfeRodape {
         }
         canvas.avancar(DanfeCanvas.ALTURA_TITULO);
 
-        final float necessaria = Math.max(complementares.size(), fisco.size()) * canvas.alturaLinha(TAMANHO_FONTE) + ALTURA_ROTULO;
-        final float altura = Math.min(canvas.restante(), Math.max(ALTURA_MINIMA, necessaria));
+        // Preenche o restante da pagina: no leiaute oficial o quadro fica ancorado no rodape,
+        // sem faixa em branco abaixo quando o texto e curto.
+        final float altura = canvas.restante();
         final int capacidade = capacidade(canvas, altura);
         quadroDeTexto(canvas, 0, larguraComplementares, altura, "INFORMA\u00c7\u00d5ES COMPLEMENTARES", complementares, capacidade);
         quadroDeTexto(canvas, larguraComplementares, larguraFisco, altura, "RESERVADO AO FISCO", fisco, capacidade);
