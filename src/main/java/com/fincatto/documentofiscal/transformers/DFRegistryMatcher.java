@@ -184,7 +184,6 @@ public class DFRegistryMatcher extends RegistryMatcher {
     super.bind(DFAmbiente.class, new DFAmbienteTransformer());
     super.bind(LocalDate.class, new DFLocalDateTransformer());
     super.bind(LocalTime.class, new DFLocalTimeTransformer());
-    super.bind(ZonedDateTime.class, new DFDateTimeTransformer());
     super.bind(LocalDateTime.class, new DFLocalDateTimeTransformer());
     super.bind(YearMonth.class, new DFYearMonthTransformer());
     super.bind(ZonedDateTime.class, new DFZonedDateTimeTransformer());
@@ -249,6 +248,8 @@ public class DFRegistryMatcher extends RegistryMatcher {
     super.bind(com.fincatto.documentofiscal.nfe400.classes.NFProcessoEmissor.class, new com.fincatto.documentofiscal.nfe400.transformers.NFProgramaEmissorTransformer());
     super.bind(com.fincatto.documentofiscal.nfe400.classes.NFModalidadeFrete.class, new com.fincatto.documentofiscal.nfe400.transformers.NFModalidadeFreteTransformer());
     super.bind(com.fincatto.documentofiscal.nfe400.classes.NFRegimeTributario.class, new com.fincatto.documentofiscal.nfe400.transformers.NFRegimeTributarioTransformer());
+    super.bind(com.fincatto.documentofiscal.nfe400.classes.NFTipoRegimeIBSCBS.class, new com.fincatto.documentofiscal.nfe400.transformers.NFTipoRegimeIBSCBSTransformer());
+    super.bind(com.fincatto.documentofiscal.nfe400.classes.NFCodigoAtividadeSimplesNacional.class, new com.fincatto.documentofiscal.nfe400.transformers.NFCodigoAtividadeSimplesNacionalTransformer());
     super.bind(com.fincatto.documentofiscal.nfe400.classes.NFNotaInfoVeiculoCor.class, new com.fincatto.documentofiscal.nfe400.transformers.NFNotaInfoVeiculoCorTransformer());
     super.bind(com.fincatto.documentofiscal.nfe400.classes.nota.NFMeioPagamento.class, new com.fincatto.documentofiscal.nfe400.transformers.NFMeioPagamentoTransformer());
     super.bind(com.fincatto.documentofiscal.nfe400.classes.NFIndicadorFormaPagamento.class, new com.fincatto.documentofiscal.nfe400.transformers.NFIndicadorFormaPagamentoTransformer());
@@ -297,6 +298,9 @@ public class DFRegistryMatcher extends RegistryMatcher {
     super.bind(com.fincatto.documentofiscal.nfe400.classes.NFNotaInfoImpostoTributacaoIBSCBS.class, new com.fincatto.documentofiscal.nfe400.transformers.NFNotaInfoImpostoTributacaoIBSCBSTransformer());
     super.bind(com.fincatto.documentofiscal.nfe400.classes.NFDebito.class, new com.fincatto.documentofiscal.nfe400.transformers.NFDebitoTransformer());
     super.bind(com.fincatto.documentofiscal.nfe400.classes.NFCredito.class, new com.fincatto.documentofiscal.nfe400.transformers.NFCreditoTransformer());
+    super.bind(com.fincatto.documentofiscal.nfe400.classes.NFCodigoOperacaoContranota.class, new com.fincatto.documentofiscal.nfe400.transformers.NFCodigoOperacaoContranotaTransformer());
+    super.bind(com.fincatto.documentofiscal.nfe400.classes.NFTipoIdentificacaoProduto.class, new com.fincatto.documentofiscal.nfe400.transformers.NFTipoIdentificacaoProdutoTransformer());
+    super.bind(com.fincatto.documentofiscal.nfe400.classes.NFIndicadorTributoEstornoPerda.class, new com.fincatto.documentofiscal.nfe400.transformers.NFIndicadorTributoEstornoPerdaTransformer());
 
     // CTe
     super.bind(CTModal.class, new CTModalTransformer());
@@ -384,6 +388,8 @@ public class DFRegistryMatcher extends RegistryMatcher {
     super.bind(com.fincatto.documentofiscal.cte400.classes.CTTipoProprietario.class, new com.fincatto.documentofiscal.cte400.transformers.CTTipoProprietarioTransformer());
     super.bind(com.fincatto.documentofiscal.cte400.classes.CTTipoServicoOS.class, new com.fincatto.documentofiscal.cte400.transformers.CTTipoServicoOSTransformer());
     super.bind(com.fincatto.documentofiscal.cte400.classes.CTipoComponenteGTVe.class, new com.fincatto.documentofiscal.cte400.transformers.CTipoComponenteGTVeTransformer());
+    super.bind(com.fincatto.documentofiscal.cte400.classes.CTTipoOperacaoGovernamental.class, new com.fincatto.documentofiscal.cte400.transformers.CTTipoOperacaoGovernamentalTransformer());
+    super.bind(com.fincatto.documentofiscal.cte400.classes.CTTipoEntidadeGovernamental.class, new com.fincatto.documentofiscal.cte400.transformers.CTTipoEntidadeGovernamentalTransformer());
 
     // MDF-e
     super.bind(MDFModalidadeTransporte.class, new MDFModalidadeTransporteTransformer());
